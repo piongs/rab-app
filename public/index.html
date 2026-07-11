@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RAB SPPG — Input Anggaran Bahan Baku</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">RAB</span>
+      <div class="brand-text">
+        <strong>RAB SPPG</strong>
+        <span>Lebak Cigemblong Peucangpari</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="badge" id="dayCountBadge">0 hari tersimpan</span>
+      <button class="btn btn-ghost" id="btnRekapAll">Unduh Rekap Semua</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card day-meta">
+    <div class="field">
+      <label>Hari</label>
+      <select id="hariInput">
+        <option value="">Pilih hari</option>
+        <option>Senin</option><option>Selasa</option><option>Rabu</option>
+        <option>Kamis</option><option>Jumat</option><option>Sabtu</option><option>Minggu</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Tanggal</label>
+      <input type="date" id="tanggalInput" />
+    </div>
+    <div class="field grow"></div>
+    <div class="field">
+      <label>&nbsp;</label>
+      <button class="btn btn-outline" id="btnNewDay">+ Hari Baru</button>
+    </div>
+  </section>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="peserta">Peserta Didik</button>
+    <button class="tab-btn" data-tab="non">Non Peserta Didik <span class="tab-sub">(Busui / Bumil / Balita)</span></button>
+  </div>
+
+  <section class="grid-2" id="tab-peserta">
+    <div class="card">
+      <h3>Tambah Bahan — Peserta Didik</h3>
+      <div class="input-item-form" data-section="peserta">
+        <div class="autocomplete">
+          <label>Nama Bahan <span class="hint">(boleh singkatan, contoh: baput, bamer)</span></label>
+          <input type="text" class="ac-input" placeholder="Ketik nama atau singkatan..." autocomplete="off" />
+          <div class="ac-list"></div>
+        </div>
+        <div class="row-3">
+          <div class="field">
+            <label>Qty</label>
+            <input type="number" class="qty-input" min="0" step="0.01" placeholder="0" />
+          </div>
+          <div class="field">
+            <label>Satuan</label>
+            <select class="satuan-input"></select>
+          </div>
+          <div class="field">
+            <label>Harga Satuan (Rp)</label>
+            <input type="number" class="harga-input" min="0" step="1" placeholder="0" />
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block add-item-btn">Tambah ke Daftar</button>
+      </div>
+
+      <h4 class="menu-title">Menu Hari Ini</h4>
+      <div class="menu-form" data-section="peserta">
+        <input type="text" class="menu-input" placeholder="cth: Nasi Putih" />
+        <button class="btn btn-outline add-menu-btn">Tambah</button>
+      </div>
+      <ul class="menu-list" data-section="peserta"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Daftar Bahan Baku</h3>
+      <div class="table-wrap">
+        <table class="items-table" data-section="peserta">
+          <thead>
+            <tr><th>No</th><th>Uraian</th><th>Qty</th><th>Satuan</th><th>Harga Satuan</th><th>Jumlah</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty-state" data-section="peserta">Belum ada bahan ditambahkan.</p>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>Total Belanja</span>
+          <strong class="sum-total" data-section="peserta">Rp 0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Anggaran Tersedia</span>
+          <input type="number" class="anggaran-input" data-section="peserta" placeholder="0" />
+        </div>
+        <div class="summary-row">
+          <span>Sisa</span>
+          <strong class="sum-sisa" data-section="peserta">Rp 0</strong>
+        </div>
+      </div>
+
+      <div class="porsi-box">
+        <h4>Jenis Porsi</h4>
+        <div class="porsi-row">
+          <span class="porsi-label">Porsi Kecil</span>
+          <input type="number" class="porsi-jumlah" data-section="peserta" data-jenis="kecil" placeholder="Jumlah" />
+          <input type="number" class="porsi-harga" data-section="peserta" data-jenis="kecil" placeholder="Harga" />
+          <strong class="porsi-total" data-section="peserta" data-jenis="kecil">Rp 0</strong>
+        </div>
+        <div class="porsi-row">
+          <span class="porsi-label">Porsi Besar</span>
+          <input type="number" class="porsi-jumlah" data-section="peserta" data-jenis="besar" placeholder="Jumlah" />
+          <input type="number" class="porsi-harga" data-section="peserta" data-jenis="besar" placeholder="Harga" />
+          <strong class="porsi-total" data-section="peserta" data-jenis="besar">Rp 0</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2 hidden" id="tab-non">
+    <div class="card">
+      <h3>Tambah Bahan — Non Peserta Didik</h3>
+      <div class="input-item-form" data-section="non">
+        <div class="autocomplete">
+          <label>Nama Bahan <span class="hint">(boleh singkatan, contoh: baput, bamer)</span></label>
+          <input type="text" class="ac-input" placeholder="Ketik nama atau singkatan..." autocomplete="off" />
+          <div class="ac-list"></div>
+        </div>
+        <div class="row-3">
+          <div class="field">
+            <label>Qty</label>
+            <input type="number" class="qty-input" min="0" step="0.01" placeholder="0" />
+          </div>
+          <div class="field">
+            <label>Satuan</label>
+            <select class="satuan-input"></select>
+          </div>
+          <div class="field">
+            <label>Harga Satuan (Rp)</label>
+            <input type="number" class="harga-input" min="0" step="1" placeholder="0" />
+          </div>
+        </div>
+        <button class="btn btn-primary btn-block add-item-btn">Tambah ke Daftar</button>
+      </div>
+
+      <h4 class="menu-title">Menu Hari Ini</h4>
+      <div class="menu-form" data-section="non">
+        <input type="text" class="menu-input" placeholder="cth: Telur Rebus" />
+        <button class="btn btn-outline add-menu-btn">Tambah</button>
+      </div>
+      <ul class="menu-list" data-section="non"></ul>
+    </div>
+
+    <div class="card">
+      <h3>Daftar Bahan Baku</h3>
+      <div class="table-wrap">
+        <table class="items-table" data-section="non">
+          <thead>
+            <tr><th>No</th><th>Uraian</th><th>Qty</th><th>Satuan</th><th>Harga Satuan</th><th>Jumlah</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="empty-state" data-section="non">Belum ada bahan ditambahkan.</p>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>Total Belanja</span>
+          <strong class="sum-total" data-section="non">Rp 0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Anggaran Tersedia</span>
+          <input type="number" class="anggaran-input" data-section="non" placeholder="0" />
+        </div>
+        <div class="summary-row">
+          <span>Sisa</span>
+          <strong class="sum-sisa" data-section="non">Rp 0</strong>
+        </div>
+      </div>
+
+      <div class="porsi-box">
+        <h4>Jenis Porsi</h4>
+        <div class="porsi-row">
+          <span class="porsi-label">Porsi Kecil</span>
+          <input type="number" class="porsi-jumlah" data-section="non" data-jenis="kecil" placeholder="Jumlah" />
+          <input type="number" class="porsi-harga" data-section="non" data-jenis="kecil" placeholder="Harga" />
+          <strong class="porsi-total" data-section="non" data-jenis="kecil">Rp 0</strong>
+        </div>
+        <div class="porsi-row">
+          <span class="porsi-label">Porsi Besar</span>
+          <input type="number" class="porsi-jumlah" data-section="non" data-jenis="besar" placeholder="Jumlah" />
+          <input type="number" class="porsi-harga" data-section="non" data-jenis="besar" placeholder="Harga" />
+          <strong class="porsi-total" data-section="non" data-jenis="besar">Rp 0</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card actions-bar">
+    <div class="actions-info">
+      <strong id="grandTotalLabel">Total Hari Ini: Rp 0</strong>
+      <span id="grandSisaLabel">Sisa: Rp 0</span>
+    </div>
+    <div class="actions-buttons">
+      <button class="btn btn-outline" id="btnSaveDay">Simpan Hari Ini</button>
+      <button class="btn btn-primary" id="btnDownloadDay">Unduh Excel (Hari Ini)</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="saved-header">
+      <h3>Hari Tersimpan</h3>
+      <span class="hint">Tersimpan otomatis di browser ini</span>
+    </div>
+    <div class="table-wrap">
+      <table class="saved-table">
+        <thead>
+          <tr><th>Tanggal</th><th>Hari</th><th>Anggaran</th><th>Realisasi</th><th>Sisa</th><th></th></tr>
+        </thead>
+        <tbody id="savedDaysBody"></tbody>
+      </table>
+      <p class="empty-state" id="savedEmpty">Belum ada hari yang disimpan.</p>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
